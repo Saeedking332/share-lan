@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111114">
+<title>SHARE Lan</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">S</div><div><b>SHARE <span>Lan</span></b><small>نقل ملفاتك داخل شبكتك</small></div></div>
+    <div class="status"><i id="statusDot"></i><span id="statusText">جارٍ الاتصال...</span></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div><div class="eyebrow">LOCAL NETWORK TRANSFER</div><h1>انقل ملفاتك، <em>من غير إنترنت.</em></h1>
+      <p>الأجهزة المتصلة بنفس شبكة Wi-Fi أو Hotspot تقدر تتبادل الملفات عبر السيرفر المحلي.</p></div>
+      <div class="hero-icon">⇄</div>
+    </section>
+    <section class="setup card" id="pinPanel">
+      <div class="section-head"><div><h2>تأمين الاتصال</h2><p>أدخل رمز الدخول الظاهر في نافذة السيرفر.</p></div><span class="pill">PIN</span></div>
+      <div class="pin-row"><input id="pinInput" inputmode="numeric" maxlength="12" placeholder="رمز الدخول"><button id="connectBtn">اتصال</button></div>
+      <div class="hint">افتح رابط السيرفر المحلي من الجهاز الآخر، ثم أدخل رمز PIN.</div>
+    </section>
+    <div id="mainContent" class="hidden">
+      <section class="grid">
+        <div class="card devices-card">
+          <div class="section-head"><div><h2>الأجهزة المتصلة</h2><p>اختار الجهاز اللي هتبعت له.</p></div><span class="count" id="deviceCount">0</span></div>
+          <div id="devices" class="devices-empty">في انتظار اتصال أجهزة أخرى...</div>
+          <div class="self-device"><span class="device-symbol">⌘</span><div><b>هذا الجهاز</b><small id="selfName">جهازك الحالي</small></div><span class="you">أنت</span></div>
+        </div>
+        <div class="card qr-card">
+          <div class="section-head"><div><h2>اتصال سريع</h2><p>امسح الكود من الجهاز الآخر.</p></div><span class="pill">QR</span></div>
+          <img id="qrImage" alt="QR Code" class="qr-image">
+          <div class="hint">رمز الدخول لا يُضمّن في الرابط أو QR، أدخله يدوياً على الجهاز الآخر.</div>
+          <button class="secondary full" id="copyLink">نسخ رابط الاتصال</button>
+        </div>
+      </section>
+      <section class="card send-card">
+        <div class="section-head"><div><h2>إرسال الملفات</h2><p id="targetLabel">حدد جهازاً من قائمة الأجهزة أولاً.</p></div><span class="pill yellow">SEND</span></div>
+        <label class="dropzone" id="dropzone">
+          <input id="fileInput" type="file" multiple>
+          <div class="upload-icon">↑</div><b>اسحب الملفات هنا أو اضغط للاختيار</b>
+          <small>يمكنك تحديد أكثر من ملف في المرة الواحدة</small>
+        </label>
+        <div id="selectedFiles" class="selected-files"></div>
+        <div class="send-actions"><button id="sendBtn" disabled>إرسال الملفات <span>←</span></button><span class="hint">الملفات تمر عبر الجهاز المضيف داخل الشبكة المحلية فقط.</span></div>
+        <div id="sendProgress" class="progress-wrap hidden"><div class="progress-label"><span id="progressText">جارٍ الإرسال...</span><b id="progressPct">0%</b></div><div class="progress"><i id="progressBar"></i></div></div>
+      </section>
+      <section class="card inbox-card">
+        <div class="section-head"><div><h2>الملفات الواردة</h2><p>الملفات المرسلة إلى هذا الجهاز.</p></div><span class="count" id="inboxCount">0</span></div>
+        <div id="inbox" class="inbox-empty">لا توجد ملفات واردة حالياً.</div>
+      </section>
+    </div>
+  </main>
+  <footer>SHARE Lan <span>•</span> نقل محلي، خصوصية أعلى، بلا خدمات سحابية</footer>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
