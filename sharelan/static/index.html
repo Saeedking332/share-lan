@@ -22,6 +22,7 @@
       <div class="section-head"><div><h2>تأمين الاتصال</h2><p>أدخل رمز الدخول الظاهر في نافذة السيرفر.</p></div><span class="pill">PIN</span></div>
       <div class="pin-row"><input id="pinInput" inputmode="numeric" maxlength="12" placeholder="رمز الدخول"><button id="connectBtn">اتصال</button></div>
       <div class="hint">افتح رابط السيرفر المحلي من الجهاز الآخر، ثم أدخل رمز PIN.</div>
+      <div id="pinFeedback" class="pin-feedback" role="status" aria-live="polite">في انتظار إدخال رمز الدخول.</div>
     </section>
     <div id="mainContent" class="hidden">
       <section class="grid">
@@ -57,5 +58,5 @@
   <footer>SHARE Lan <span>•</span> نقل محلي، خصوصية أعلى، بلا خدمات سحابية</footer>
 </div>
 <div id="toast" class="toast"></div>
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=2"></script>
 </body></html>
